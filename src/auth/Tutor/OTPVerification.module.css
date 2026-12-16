@@ -1,0 +1,259 @@
+.container {
+  width: 100%;
+  max-width: 300px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  margin: 0;
+
+  color: var(--ivory);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.header p {
+  margin: 4px 0 0;
+
+  color: var(--lilac);
+
+  font-size: 0.48rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/* ========================================
+   OTP INPUTS
+======================================== */
+
+.otpGroup {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.otpInput {
+  width: 20px;
+  height: 20px;
+
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  background: var(--ivory);
+  color: var(--bg);
+
+  font: inherit;
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  text-align: center;
+
+  outline: none;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.otpInput:focus {
+  border-color: var(--gold);
+
+  box-shadow:
+    0 0 0 2px rgba(212, 169, 78, 0.18);
+
+  transform: translateY(-1px);
+}
+
+.otpInput.filled {
+  border-color: var(--ivory);
+}
+
+
+/* ========================================
+   ERROR
+======================================== */
+
+.error {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  color: #e87979;
+}
+
+
+/* ========================================
+   RESEND
+======================================== */
+
+.resend {
+  margin-top: 7px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  color: var(--lilac);
+
+  font-size: 0.42rem;
+  line-height: 1.4;
+}
+
+.resend button {
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--ivory);
+
+  font: inherit;
+  font-size: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.resend button:hover:not(:disabled) {
+  color: var(--gold);
+}
+
+.resend button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   VERIFY BUTTON
+======================================== */
+
+.verifyButton {
+  width: 100%;
+  height: 30px;
+
+  margin-top: 15px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: var(--gold);
+  color: var(--ivory);
+
+  font: inherit;
+  font-size: 0.52rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12);
+
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.verifyButton:hover:not(:disabled) {
+  background: var(--gold-soft);
+}
+
+.verifyButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.verifyButton:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+.verifyButton:disabled {
+  background: #59424a;
+
+  color: #9b8589;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .container {
+    max-width: 320px;
+  }
+
+  .otpGroup {
+    gap: 8px;
+  }
+
+  .otpInput {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (min-width: 769px) {
+  .container {
+    max-width: 340px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 0.85rem;
+  }
+
+  .otpGroup {
+    gap: 10px;
+  }
+
+  .otpInput {
+    width: 36px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .error {
+    font-size: 0.85rem;
+  }
+
+  .resend {
+    font-size: 0.8rem;
+  }
+
+  .verifyButton {
+    height: 40px;
+    font-size: 0.9rem;
+  }
+}

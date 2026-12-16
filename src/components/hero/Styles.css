@@ -1,0 +1,436 @@
+:root {
+  --bg: #130b26;
+  --bg-2: #190f33;
+  --bg-deep: #0c0718;
+  --panel: #1f1545;
+  --panel-2: #281a55;
+  --gold: #d4a94e;
+  --gold-soft: #f0ce83;
+  --ivory: #f3ecdb;
+  --lilac: #a99bcc;
+  --green: #5c9a77;
+  --line: rgba(212, 169, 78, 0.24);
+  --line-soft: rgba(243, 236, 219, 0.1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --wrap: 1120px;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: 5px 0 64px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(31, 21, 69, 0.5);
+}
+.hero-eyebrow .arabic {
+  font-size: 1.05rem;
+  color: var(--gold-soft);
+}
+.hero-eyebrow .en {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+.hero h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5.6vw, 4.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin-bottom: 22px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-soft);
+}
+.hero .lede {
+  font-size: 1.12rem;
+  color: var(--lilac);
+  max-width: 34em;
+  margin-bottom: 32px;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 11px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+.btn-primary {
+  color: #241405;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  border: 0;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 169, 78, 0.32);
+}
+.btn-ghost {
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover {
+  background: rgba(212, 169, 78, 0.08);
+  border-color: var(--gold);
+}
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  color: var(--lilac);
+  font-size: 0.9rem;
+}
+.trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.trust svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+
+/* hero art: lamp in a pointed-arch niche */
+.hero-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.niche {
+  width: min(340px, 80%);
+  aspect-ratio: 3/4.4;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(40, 26, 85, 0.55),
+    rgba(19, 11, 38, 0.2)
+  );
+  border: 1px solid var(--line);
+  border-radius: 50% 50% 14px 14px / 62% 62% 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 60px rgba(212, 169, 78, 0.08);
+}
+.niche .lamp {
+  width: 52%;
+  color: var(--gold);
+  filter: drop-shadow(0 0 26px rgba(240, 206, 131, 0.35));
+}
+.niche::after {
+  content: "";
+  position: absolute;
+  bottom: 16%;
+  width: 60%;
+  height: 70px;
+  background: radial-gradient(
+    closest-side,
+    rgba(240, 206, 131, 0.28),
+    transparent
+  );
+  filter: blur(6px);
+}
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hero-art {
+    order: -1;
+  }
+  .niche {
+    width: min(260px, 70%);
+  }
+}
+
+/* ---------- section shell ---------- */
+section {
+  padding: 76px 0;
+}
+.sec-eyebrow {
+  display: block;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.sec-title {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  text-align: center;
+  line-height: 1.12;
+  max-width: 16em;
+  margin: 0 auto 18px;
+}
+.sec-intro {
+  text-align: center;
+  color: var(--lilac);
+  max-width: 40em;
+  margin: 0 auto 52px;
+  font-size: 1.06rem;
+}
+
+/* ---------- how it works ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.step {
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 32px 30px;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.step:hover {
+  transform: translateY(-4px);
+  border-color: var(--line);
+}
+.step .num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.step h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+.step p {
+  color: var(--lilac);
+  font-size: 0.98rem;
+}
+
+@media screen and (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- offerings ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 32px 32px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.25s var(--ease);
+}
+.card:hover {
+  border-color: var(--line);
+}
+.card .ic {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 169, 78, 0.1);
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+.card .ic svg {
+  width: 22px;
+  height: 22px;
+}
+.card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.card p {
+  color: var(--lilac);
+  font-size: 0.96rem;
+}
+
+@media screen and (max-width: 767px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- teachers band ---------- */
+.band {
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.band .inner {
+  max-width: 44em;
+  margin: 0 auto;
+  text-align: center;
+}
+.band h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 20px;
+}
+.band p {
+  color: var(--lilac);
+  font-size: 1.08rem;
+  margin-bottom: 30px;
+}
+
+/* ---------- waitlist ---------- */
+.waitlist {
+  text-align: center;
+}
+.waitlist .arabic {
+  font-size: 1.5rem;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+}
+.signup {
+  max-width: 440px;
+  margin: 34px auto 0;
+}
+.signup .field {
+  display: flex;
+  gap: 10px;
+}
+.signup input[type="email"] {
+  flex: 1;
+  padding: 15px 18px;
+  border-radius: 11px;
+  background: rgba(12, 7, 24, 0.6);
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease);
+}
+.signup input[type="email"]:focus {
+  border-color: var(--gold);
+}
+.signup input::placeholder {
+  color: rgba(169, 155, 204, 0.6);
+}
+.signup-note {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--lilac);
+  transition: opacity 0.3s var(--ease);
+}
+.signup-fine {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  color: var(--lilac);
+  opacity: 0.75;
+}
+.signup-fine a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .signup .field {
+    flex-direction: column;
+  }
+}
+
+/* ---------- contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: stretch;
+}
+.contact-card {
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  padding: 34px 36px;
+}
+.contact-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+.contact-card .sub {
+  color: var(--lilac);
+  font-size: 0.98rem;
+  margin-bottom: 22px;
+}
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 16px 0;
+  color: var(--lilac);
+  font-size: 1rem;
+}
+.contact-row svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--gold);
+  margin-top: 2px;
+}
+.contact-row a:hover {
+  color: var(--ivory);
+}
+.map-embed {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+  border-radius: 16px;
+  filter: grayscale(0.3) contrast(0.95) brightness(0.9);
+}
+@media (max-width: 760px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

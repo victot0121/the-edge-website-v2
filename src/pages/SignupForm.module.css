@@ -1,0 +1,407 @@
+.form {
+  width: 100%;
+  max-width: 300px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+}
+
+.header {
+  margin-bottom: 7px;
+}
+
+.header h1 {
+  margin: 0;
+
+  color: var(--ivory);
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.header p {
+  margin: 4px 0 0;
+
+  color: var(--lilac);
+
+  font-size: 0.48rem;
+}
+
+
+/* Two-column fields */
+
+.twoColumn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+
+/* Phone */
+
+.field {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.field > label {
+  margin-bottom: 6px;
+
+  color: var(--ivory);
+
+  font-size: 0.55rem;
+  font-weight: 500;
+}
+
+.phoneInput {
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 4px;
+
+  background: var(--ivory);
+
+  overflow: hidden;
+}
+
+.phoneInput :global(.PhoneInputCountry) {
+  height: 100%;
+
+  padding: 0 7px;
+
+  display: flex;
+  align-items: center;
+
+  border-right: 1px solid #ddd4c2;
+}
+
+.phoneInput :global(.PhoneInputCountrySelect) {
+  border: 0;
+
+  /* background: transparent; */
+  background: var(--ivory);
+
+
+  cursor: pointer;
+}
+
+.phoneInput :global(.PhoneInputCountryIcon) {
+  width: 18px;
+  height: 13px;
+}
+
+.phoneInput :global(.PhoneInputCountrySelectArrow) {
+  margin-left: 5px;
+}
+
+.phoneInput :global(.PhoneInputInput) {
+  min-width: 0;
+  flex: 1;
+
+  height: 100%;
+
+  padding: 0 8px;
+
+  border: 0;
+  outline: none;
+
+  /* background: transparent; */
+  background: var(--ivory);
+
+
+  color: var(--bg);
+
+  font: inherit;
+  font-size: 0.55rem;
+}
+
+.phoneInput :global(.PhoneInputInput::placeholder) {
+  color: #8d877c;
+}
+
+.countryCode {
+  height: 100%;
+
+  padding: 0 7px;
+
+  display: flex;
+  align-items: center;
+
+  color: #4f4a42;
+
+  font-size: 0.45rem;
+
+  border-right: 1px solid #ddd4c2;
+}
+
+.phoneInput input {
+  min-width: 0;
+  flex: 1;
+
+  height: 100%;
+
+  padding: 0 8px;
+
+  border: 0;
+  outline: 0;
+
+  /* background: transparent; */
+  background: var(--ivory);
+
+
+  color: var(--bg);
+
+  font: inherit;
+  font-size: 0.55rem;
+}
+
+
+/* Password */
+
+.passwordField {
+  position: relative;
+}
+
+.passwordField .field input {
+  padding-right: 28px;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #4d483f;
+
+  font-size: 0.5rem;
+
+  cursor: pointer;
+}
+
+
+/* Terms */
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 5px;
+
+  color: var(--ivory);
+
+  font-size: 0.4rem;
+
+  cursor: pointer;
+}
+
+.terms input {
+  width: 9px;
+  height: 9px;
+
+  margin: 0;
+
+  accent-color: var(--gold);
+}
+
+
+/* Submit */
+
+.submitButton {
+  width: 100%;
+  height: 30px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: var(--gold);
+  color: var(--ivory);
+
+  font: inherit;
+  font-size: 0.52rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--gold-soft);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submitButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.formError {
+  margin: 6px 0 0;
+  color: #e87979;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+
+/* Divider */
+
+.divider {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.divider span {
+  height: 1px;
+
+  background: var(--line);
+}
+
+.divider p {
+  margin: 0;
+
+  color: var(--ivory);
+
+  font-size: 0.5rem;
+}
+
+
+/* Google */
+
+.googleButton {
+  width: 100%;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: var(--ivory);
+  color: var(--bg);
+
+  font: inherit;
+  font-size: 0.48rem;
+
+  cursor: pointer;
+}
+
+.googleButton:hover {
+  background: #ffffff;
+}
+
+.googleIcon {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4285f4;
+}
+
+.loginPrompt {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--lilac);
+  font-size: 0.48rem;
+}
+
+.loginPrompt button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loginPrompt button:hover {
+  text-decoration: underline;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .form {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 420px) {
+  .twoColumn {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 769px) {
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 0.85rem;
+  }
+
+  .field > label {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+  }
+
+  .phoneInput {
+    height: 42px;
+  }
+
+  .phoneInput :global(.PhoneInputInput) {
+    height: 100%;
+    font-size: 0.95rem;
+  }
+
+  .countryCode {
+    font-size: 0.75rem;
+  }
+
+  .terms {
+    gap: 8px;
+    font-size: 0.75rem;
+  }
+
+  .terms input {
+    width: 14px;
+    height: 14px;
+  }
+
+  .submitButton,
+  .googleButton {
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .divider p,
+  .loginPrompt {
+    font-size: 0.8rem;
+  }
+}

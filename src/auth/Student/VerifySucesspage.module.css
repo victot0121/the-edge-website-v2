@@ -1,0 +1,185 @@
+.page {
+  --bg: #130b26;
+  --bg-2: #190f33;
+
+  --gold: #d4a94e;
+  --gold-soft: #f0ce83;
+
+  --ivory: #f3ecdb;
+  --lilac: #a99bcc;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 44% 56%;
+
+  background: var(--bg);
+  color: var(--ivory);
+}
+
+
+/* ========================================
+   RIGHT PANEL
+======================================== */
+
+.formPanel {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 24px;
+
+  background: var(--bg-2);
+}
+
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.content {
+  width: 100%;
+  max-width: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ========================================
+   SUCCESS MESSAGE
+======================================== */
+
+.verifyContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: 100%;
+}
+
+.message {
+  margin: 0;
+
+  color: var(--ivory);
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   SUCCESS ICON
+======================================== */
+
+.verifyIcon {
+  width: 14px;
+  height: 14px;
+
+  display: block;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   CONTINUE BUTTON
+======================================== */
+
+.continueButton {
+  width: 170px;
+  height: 28px;
+
+  margin-top: 40px;
+
+  border: 1px solid transparent;
+  border-radius: 4px;
+
+  background: var(--gold);
+  color: var(--ivory);
+
+  font: inherit;
+  font-size: 0.5rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.12);
+
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.continueButton:hover {
+  background: var(--gold-soft);
+
+  box-shadow:
+    0 5px 12px rgba(0, 0, 0, 0.16);
+}
+
+.continueButton:active {
+  transform: translateY(1px);
+}
+
+.continueButton:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    min-height: auto;
+
+    padding: 48px 20px;
+  }
+
+  .content {
+    max-width: 320px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .formPanel {
+    padding: 40px 16px;
+  }
+
+  .message {
+    font-size: 0.65rem;
+  }
+
+  .verifyIcon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .continueButton {
+    width: 160px;
+  }
+}

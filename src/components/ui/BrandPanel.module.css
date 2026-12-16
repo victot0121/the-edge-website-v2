@@ -1,0 +1,40 @@
+.brandPanel {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--bg);
+}
+
+.brand {
+  width: 145px;
+}
+
+.brand img {
+  width: 100%;
+  height: auto;
+
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .brandPanel {
+    min-height: 180px;
+  }
+
+  .brand {
+    width: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brandPanel {
+    min-height: 150px;
+  }
+
+  .brand {
+    width: 90px;
+  }
+}

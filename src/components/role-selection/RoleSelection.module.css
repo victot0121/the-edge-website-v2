@@ -1,0 +1,354 @@
+
+/* ================================
+   PAGE
+================================ */
+
+.page {
+  --bg: #130b26;
+  --bg-2: #190f33;
+  --bg-deep: #0c0718;
+
+  --panel: #1f1545;
+  --panel-2: #281a55;
+
+  --gold: #d4a94e;
+  --gold-soft: #f0ce83;
+
+  --ivory: #f3ecdb;
+  --lilac: #a99bcc;
+
+  --line: rgba(212, 169, 78, 0.24);
+  --line-soft: rgba(243, 236, 219, 0.1);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: grid;
+  grid-template-columns: 44% 56%;
+
+  background: var(--bg);
+  color: var(--ivory);
+
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+
+/* ================================
+   LEFT BRAND PANEL
+================================ */
+
+.brandPanel {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  color: var(--gold);
+}
+
+.brandText {
+  margin-left: 5px;
+
+  display: flex;
+  flex-direction: column;
+
+  color: var(--ivory);
+  line-height: 1;
+}
+
+.brandText span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.brandText strong {
+  margin-top: 2px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.logoMark {
+  width: 140px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoMark img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ================================
+   RIGHT ROLE PANEL
+================================ */
+
+.rolePanel {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 24px;
+
+  background: var(--bg-2);
+}
+
+.roleContent {
+  width: 100%;
+  max-width: 480px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+  text-align: center;
+  width: 100%;
+}
+
+.header h1 {
+  margin: 0;
+
+  color: var(--ivory);
+
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.header p {
+  margin: 7px 0 0;
+
+  color: var(--lilac);
+
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+
+/* ================================
+   ROLE CARDS CONTAINER
+================================ */
+
+.roles {
+  width: 100%;
+  margin-top: 28px;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 24px;
+}
+
+
+/* ================================
+   CONTINUE BUTTON
+================================ */
+
+.continueButton {
+  width: 200px;
+  min-height: 40px;
+
+  margin-top: 22px;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  background: var(--gold);
+  color: var(--ivory);
+
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.15);
+
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.continueButton:hover:not(:disabled) {
+  background: var(--gold-soft);
+}
+
+.continueButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.continueButton:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+.continueButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ================================
+   LARGE DESKTOP
+================================ */
+
+@media (min-width: 1200px) {
+  .header h1 {
+    font-size: 2.25rem;
+  }
+
+  .header p {
+    font-size: 1.25rem;
+  }
+
+  .roles {
+    gap: 28px;
+  }
+
+  .continueButton {
+    font-size: 1rem;
+  }
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    min-height: 180px;
+  }
+
+  .logoMark {
+    width: 110px;
+  }
+
+  .rolePanel {
+    min-height: auto;
+    padding: 48px 24px 56px;
+  }
+
+  .roleContent {
+    max-width: 480px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  .roles {
+    gap: 18px;
+  }
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .brandPanel {
+    min-height: 150px;
+  }
+
+  .logoMark {
+    width: 90px;
+  }
+
+  .rolePanel {
+    padding: 36px 20px 48px;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+  }
+
+  .header p {
+    font-size: 0.9rem;
+  }
+
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-top: 24px;
+  }
+
+  .continueButton {
+    width: 100%;
+    max-width: 240px;
+    min-height: 42px;
+
+    margin-top: 24px;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 380px) {
+  .rolePanel {
+    padding: 30px 16px 40px;
+  }
+
+  .roles {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .header h1 {
+    font-size: 1.15rem;
+  }
+
+  .header p {
+    font-size: 0.85rem;
+  }
+}

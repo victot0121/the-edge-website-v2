@@ -1,0 +1,874 @@
+.layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: #f6f7f5;
+  color: #1f2421;
+  font-family: inherit;
+}
+
+/* =========================================
+   Left Sidebar
+   ========================================= */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #ecefed;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.sidebarHeader {
+  padding: 0 10px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoMark img {
+  width: 28px;
+  height: auto;
+  display: block;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.logoThe {
+  font-size: 11px;
+  color: #4f645c;
+  font-weight: 500;
+}
+
+.logoEdge {
+  font-size: 15px;
+  color: #2f6c5c;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebarLink,
+.sidebarLinkActive {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebarLink {
+  background: transparent;
+  color: #6b746f;
+  font-weight: 500;
+}
+
+.sidebarLink:hover {
+  background: #f6f8f7;
+  color: #2c6858;
+}
+
+.sidebarLinkActive {
+  background: #dfeee7;
+  color: #2b6757;
+  font-weight: 600;
+}
+
+.sidebarIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebarOverlay {
+  display: none;
+}
+
+/* =========================================
+   Right Main Wrapper & Topbar
+   ========================================= */
+.mainWrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mobileMenuBtn {
+  display: none;
+  margin-right: auto;
+  background: #ffffff;
+  border: 1px solid #e5e9e6;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 16px;
+  color: #26332e;
+  cursor: pointer;
+}
+
+.sidebarCloseBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e9e6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #26332e;
+  cursor: pointer;
+}
+
+.topNavRight {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.topLinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topLinks a {
+  color: #5b6560;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.topLinks a:hover {
+  color: #2f6c5c;
+}
+
+.topLinks .activeTopLink {
+  background: #dfeee7;
+  color: #2b6757;
+  font-weight: 600;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.notificationButton {
+  background: transparent;
+  border: none;
+  color: #47524d;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.notificationButton:hover {
+  background: rgba(47, 108, 92, 0.08);
+}
+
+.profileButton {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #2f6c5c;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d7e2dd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #47524d;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.logoutButton:hover {
+  border-color: #2f6c5c;
+  background: #f3f7f5;
+}
+
+/* =========================================
+   Main Dashboard Content
+   ========================================= */
+.content {
+  width: 100%;
+  max-width: 1080px;
+  padding: 12px 40px 60px;
+  box-sizing: border-box;
+}
+
+.welcomeHeader {
+  margin-bottom: 24px;
+}
+
+.welcomeHeader h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2421;
+  letter-spacing: -0.4px;
+}
+
+.welcomeHeader p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #7c8580;
+}
+
+/* Continue Learning Banner */
+.continueBanner {
+  background: #d5e8df;
+  border: 1px solid #c6dfd3;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.continueLabel {
+  display: block;
+  font-size: 12px;
+  color: #3f6f60;
+  margin-bottom: 8px;
+}
+
+.continueBanner h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #214e41;
+}
+
+.continueBtn {
+  border: none;
+  border-radius: 8px;
+  background: #357563;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.continueBtn:hover {
+  background: #285c4e;
+}
+
+/* Middle 2-Column Row */
+.middleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.infoCard {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.infoCard h3 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2421;
+}
+
+.progressItem {
+  margin-bottom: 16px;
+}
+
+.progressItem:last-child {
+  margin-bottom: 0;
+}
+
+.progressHeader {
+  font-size: 12px;
+  color: #5b6560;
+  margin-bottom: 7px;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #eaeeec;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #357563;
+}
+
+.sessionTutor {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2d3531;
+}
+
+.sessionMeta {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: #828b86;
+}
+
+/* Shared Outline Button */
+.outlineBtn {
+  background: #ffffff;
+  border: 1px solid #e2e6e3;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #363d39;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.outlineBtn:hover {
+  background: #f6f8f7;
+  border-color: #cdd5d0;
+}
+
+/* Bottom 3-Column Recorded Classes Grid */
+.classesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.classCard {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.classTag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #8c9590;
+  margin-bottom: 10px;
+}
+
+.classCard h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2421;
+}
+
+.classMeta {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: #7c8580;
+}
+
+.classStatus {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: #5b6560;
+}
+
+/* =========================================
+   Recordings Tab
+   ========================================= */
+.pageTitleHeader {
+  margin-bottom: 20px;
+}
+
+.pageTitleHeader h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2421;
+  letter-spacing: -0.4px;
+}
+
+.filterPillsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filterPill,
+.filterPillActive {
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterPill {
+  background: #ffffff;
+  border: 1px solid #e5e9e6;
+  color: #5b6560;
+}
+
+.filterPill:hover {
+  border-color: #cbd4cf;
+  color: #2b6757;
+}
+
+.filterPillActive {
+  background: #357563;
+  border: 1px solid #357563;
+  color: #ffffff;
+}
+
+/* =========================================
+   Assessment & Bookings Summary Table
+   ========================================= */
+.tableCard {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.assessmentTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 580px;
+}
+
+.assessmentTable thead tr {
+  background: #eff1ef;
+}
+
+.assessmentTable th {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5b6560;
+}
+
+.assessmentTable th:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.assessmentTable th:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.assessmentTable td {
+  padding: 18px 16px;
+  font-size: 13px;
+  color: #5b6560;
+  border-bottom: 1px solid #f2f4f3;
+}
+
+.assessmentTable tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+.assessmentTitle {
+  font-weight: 500;
+  color: #1f2421 !important;
+}
+
+.actionDone {
+  color: #7c8580;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.actionStartBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f6c5c;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.actionStartBtn:hover {
+  color: #1e4b3f;
+  text-decoration: underline;
+}
+
+.bookingTableFooter {
+  margin-top: 14px;
+  padding-left: 4px;
+}
+
+/* =========================================
+   Booking Details View
+   ========================================= */
+.backToBookingsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4f645c;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.backToBookingsBtn:hover {
+  color: #2b6757;
+}
+
+.bookingDetailsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: start;
+}
+
+.preferencesCard {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.preferencesCard h3 {
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1f2421;
+}
+
+.preferencesTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.preferencesTable thead tr {
+  background: #eff1ef;
+}
+
+.preferencesTable th {
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5b6560;
+}
+
+.preferencesTable th:first-child {
+  width: 42%;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.preferencesTable th:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.preferencesTable td {
+  padding: 15px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid #f2f4f3;
+}
+
+.preferencesTable tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+.prefDetailLabel {
+  color: #6b746f;
+}
+
+.prefValueLabel {
+  color: #2d3531;
+  font-weight: 500;
+}
+
+.bookingTutorCard {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bookingTutorAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dfeee7;
+  color: #2b6757;
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.bookingTutorCard h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1f2421;
+}
+
+.approvedTutorBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e2f2ea;
+  color: #2c7a62;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.bookingTutorMeta {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bookingTutorMeta p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b746f;
+  line-height: 1.45;
+}
+
+/* Empty Tab Placeholder */
+.emptyTabBox {
+  background: #ffffff;
+  border: 1px solid #ecefed;
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  color: #6b746f;
+}
+
+.emptyTabBox h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #1f2421;
+}
+
+.emptyTabBox p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 960px) {
+  .classesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bookingDetailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .content,
+  .topbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    width: min(280px, 86vw);
+    overflow-y: auto;
+    box-shadow: 12px 0 32px rgba(20, 28, 24, 0.12);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+
+  .sidebarOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    padding: 0;
+    border: 0;
+    background: rgba(20, 28, 24, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  .sidebarOverlayOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.25s ease;
+  }
+
+  .mobileMenuBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebarCloseBtn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    min-height: 64px;
+    height: auto;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .topNavRight {
+    gap: 8px;
+  }
+
+  .topLinks {
+    gap: 2px;
+  }
+
+  .topLinks a {
+    padding: 7px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .topActions {
+    gap: 6px;
+  }
+
+  .logoutButton {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .logoutButton span {
+    display: none;
+  }
+
+  .content {
+    padding: 8px 16px 40px;
+  }
+
+  .middleGrid,
+  .classesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebarOverlay,
+  .sidebarOverlayOpen {
+    transition: none;
+  }
+}

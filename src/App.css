@@ -1,0 +1,67 @@
+:root {
+  --bg: #130b26;
+  --bg-2: #190f33;
+  --bg-deep: #0c0718;
+  --panel: #1f1545;
+  --panel-2: #281a55;
+  --gold: #d4a94e;
+  --gold-soft: #f0ce83;
+  --ivory: #f3ecdb;
+  --lilac: #a99bcc;
+  --green: #5c9a77;
+  --line: rgba(212, 169, 78, 0.24);
+  --line-soft: rgba(243, 236, 219, 0.1);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --wrap: 1120px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ body {
+        background:
+          radial-gradient(
+            1100px 640px at 82% -12%,
+            rgba(70, 52, 156, 0.42),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 560px at 12% 8%,
+            rgba(212, 169, 78, 0.06),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--bg), var(--bg-deep));
+        background-attachment: fixed;
+        color: var(--ivory);
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: var(--wrap);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .display {
+        font-family: "Cormorant Garamond", serif;
+      }
+      .arabic {
+        font-family: "Amiri", serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+      }

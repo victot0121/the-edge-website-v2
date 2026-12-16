@@ -1,0 +1,44 @@
+.page {
+  --bg: #130b26;
+  --bg-2: #190f33;
+
+  --gold: #d4a94e;
+  --gold-soft: #f0ce83;
+
+  --ivory: #f3ecdb;
+  --lilac: #a99bcc;
+
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 44% 56%;
+
+  background: var(--bg);
+
+  color: var(--ivory);
+}
+
+.formPanel {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 24px;
+
+  background: var(--bg-2);
+}
+
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .formPanel {
+    min-height: auto;
+
+    padding: 48px 20px;
+  }
+}
