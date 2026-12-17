@@ -358,6 +358,18 @@
 }
 
 @media (min-width: 769px) {
+  .passwordToggle {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+  }
+
+  .passwordToggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
   .header h1 {
     font-size: 1.5rem;
   }
