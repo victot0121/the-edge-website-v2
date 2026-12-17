@@ -111,6 +111,11 @@
   background: rgba(47, 108, 92, 0.08);
 }
 
+.notificationButton svg {
+  width: 24px;
+  height: 24px;
+}
+
 .profileButton {
   width: 38px;
   height: 38px;
@@ -144,6 +149,11 @@
 .logoutButton:hover {
   border-color: #2f6c5c;
   background: #f3f7f5;
+}
+
+.logoutButton svg {
+  width: 19px;
+  height: 19px;
 }
 
 /* Hero */
@@ -880,6 +890,11 @@
     gap: 6px;
   }
 
+  .notificationButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
   .notificationButton {
     display: none;
   }
@@ -892,6 +907,11 @@
 
   .logoutButton span {
     display: none;
+  }
+
+  .logoutButton svg {
+    width: 16px;
+    height: 16px;
   }
 
   .hero {

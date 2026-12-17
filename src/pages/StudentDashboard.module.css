@@ -111,6 +111,11 @@
   flex-shrink: 0;
 }
 
+.sidebarIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
 .sidebarOverlay {
   display: none;
 }
@@ -209,6 +214,11 @@
   transition: background 0.2s ease;
 }
 
+.notificationButton svg {
+  width: 23px;
+  height: 23px;
+}
+
 .notificationButton:hover {
   background: rgba(47, 108, 92, 0.08);
 }
@@ -246,6 +256,12 @@
 .logoutButton:hover {
   border-color: #2f6c5c;
   background: #f3f7f5;
+}
+
+.logoutButton svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
 }
 
 /* =========================================
@@ -845,10 +861,25 @@
     gap: 6px;
   }
 
+  .sidebarIcon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .notificationButton svg {
+    width: 19px;
+    height: 19px;
+  }
+
   .logoutButton {
     width: 36px;
     padding: 0;
     justify-content: center;
+  }
+
+  .logoutButton svg {
+    width: 16px;
+    height: 16px;
   }
 
   .logoutButton span {
